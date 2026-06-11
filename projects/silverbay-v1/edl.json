@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "project": "silverbay-v1",
+  "design_w": 1080,
+  "design_h": 1920,
+  "design_fps": 30,
+  "total_duration_s": 35,
+  "beats": [
+    { "name": "beat_01_apertura",   "file": "compositions/beat_01_apertura.html",   "duration": 4, "start_in_output": 0,  "type": "intro" },
+    { "name": "beat_02_dolar",      "file": "compositions/beat_02_dolar.html",      "duration": 6, "start_in_output": 4,  "type": "fullframe" },
+    { "name": "beat_03_ubicacion",  "file": "compositions/beat_03_ubicacion.html",  "duration": 6, "start_in_output": 10, "type": "fullframe" },
+    { "name": "beat_04_cifras",     "file": "compositions/beat_04_cifras.html",     "duration": 7, "start_in_output": 16, "type": "stats" },
+    { "name": "beat_05_doblerenta", "file": "compositions/beat_05_doblerenta.html", "duration": 6, "start_in_output": 23, "type": "fullframe" },
+    { "name": "beat_06_cierre",     "file": "compositions/beat_06_cierre.html",     "duration": 6, "start_in_output": 29, "type": "cierre" }
+  ]
+}

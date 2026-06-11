@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Beat 05 — Doble renta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0C2333; font-family: 'Inter', sans-serif; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+  .grade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,35,51,0.97) 0%, rgba(12,35,51,0.7) 28%, rgba(12,35,51,0.2) 58%, rgba(12,35,51,0.4) 100%); }
+  .content { position: absolute; inset: 0; padding: 0 90px 210px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .kicker { position: absolute; top: 110px; left: 90px; font-weight: 600; font-size: 28px; letter-spacing: 9px; text-transform: uppercase; color: #E2A554; }
+  .hero { font-family: 'Fraunces', serif; font-weight: 600; color: #F4F1EB; font-size: 92px; line-height: 1.0; letter-spacing: -1px; margin-bottom: 56px; text-shadow: 0 6px 40px rgba(0,0,0,0.5); }
+  .hero .gold { color: #E2A554; font-weight: 700; }
+  .diagram { display: flex; align-items: center; gap: 28px; }
+  .box { padding: 28px 30px; border-radius: 20px; border: 2px solid rgba(226,165,84,0.55); background: rgba(12,35,51,0.5); text-align: center; }
+  .box .big { font-family: 'Fraunces', serif; font-weight: 700; font-size: 56px; color: #F4F1EB; line-height: 1; }
+  .box .cap { font-size: 24px; letter-spacing: 2px; text-transform: uppercase; color: #E4DFDA; margin-top: 8px; }
+  .arrow { font-size: 64px; color: #E2A554; font-weight: 300; }
+  .pair { display: flex; flex-direction: column; gap: 16px; }
+  .pair .box { padding: 18px 30px; border-color: #E2A554; background: rgba(226,165,84,0.14); }
+  .pair .box .big { font-size: 36px; color: #E2A554; }
+  .subtitle { position: absolute; left: 90px; right: 90px; bottom: 90px; text-align: center; font-weight: 500; font-size: 34px; line-height: 1.35; color: #F4F1EB; text-shadow: 0 3px 20px rgba(0,0,0,0.7); }
+</style>
+</head>
+<body>
+  <img class="bg" id="bg" src="../assets/b5_interior.jpg" alt="">
+  <div class="grade"></div>
+  <div class="kicker" id="kicker">Listo para rentar</div>
+  <div class="content">
+    <div class="hero" id="hero">Un apto,<br><span class="gold">doble renta.</span></div>
+    <div class="diagram">
+      <div class="box" id="b1"><div class="big">1</div><div class="cap">Apartamento</div></div>
+      <div class="arrow" id="arrow">&rarr;</div>
+      <div class="pair">
+        <div class="box" id="b2"><div class="big">Renta</div></div>
+        <div class="box" id="b3"><div class="big">Renta</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="subtitle" id="sub">Listo para rentar desde el primer día. Y se divide en dos para doble renta.</div>
+<script>
+  const tl = gsap.timeline();
+  tl.fromTo('#bg', { scale: 1.0 }, { scale: 1.08, duration: 6.0, ease: 'none' }, 0);
+  tl.fromTo('#kicker', { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.2);
+  tl.fromTo('#hero', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.5);
+  tl.fromTo('#b1', { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power2.out' }, 1.2);
+  tl.fromTo('#arrow', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, 1.6);
+  tl.fromTo('#b2', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: 'back.out(1.6)' }, 1.9);
+  tl.fromTo('#b3', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: 'back.out(1.6)' }, 2.15);
+  tl.fromTo('#sub', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.out' }, 2.6);
+  window.__timelines = { main: tl };
+</script>
+</body>
+</html>

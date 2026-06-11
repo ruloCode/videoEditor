@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Beat 01 — Apertura skyline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0C2333; font-family: 'Inter', sans-serif; }
+  .bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; transform-origin: 50% 45%;
+  }
+  .grade {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(12,35,51,0.96) 0%, rgba(12,35,51,0.55) 30%, rgba(12,35,51,0.05) 58%, rgba(12,35,51,0.25) 100%);
+  }
+  .content { position: absolute; inset: 0; padding: 0 90px 150px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .kicker {
+    position: absolute; top: 110px; left: 90px;
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 28px;
+    letter-spacing: 9px; text-transform: uppercase; color: #E2A554;
+  }
+  .hero {
+    font-family: 'Fraunces', serif; font-weight: 600; color: #F4F1EB;
+    font-size: 92px; line-height: 1.02; letter-spacing: -1px;
+    text-shadow: 0 6px 40px rgba(0,0,0,0.5);
+  }
+  .hero .gold { color: #E2A554; font-weight: 700; }
+  .line { display: block; }
+  .rule { width: 130px; height: 4px; background: #E2A554; margin-bottom: 40px; border-radius: 2px; transform-origin: left center; }
+</style>
+</head>
+<body>
+  <img class="bg" id="bg" src="../assets/b1_skyline.jpg" alt="">
+  <div class="grade"></div>
+  <div class="kicker" id="kicker">PH Silver Bay</div>
+  <div class="content">
+    <div class="rule" id="rule"></div>
+    <div class="hero">
+      <span class="line" id="l1">Renta en <span class="gold">dólares</span>,</span>
+      <span class="line" id="l2">en la zona de bancos de Panamá.</span>
+    </div>
+  </div>
+<script>
+  const tl = gsap.timeline();
+  tl.fromTo('#bg', { scale: 1.0 }, { scale: 1.09, duration: 4.0, ease: 'none' }, 0);
+  tl.fromTo('#kicker', { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.2);
+  tl.fromTo('#rule', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.6, ease: 'power3.out' }, 0.5);
+  tl.fromTo('#l1', { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.7);
+  tl.fromTo('#l2', { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 1.05);
+  window.__timelines = { main: tl };
+</script>
+</body>
+</html>
